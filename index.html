@@ -1,64 +1,68 @@
 <!doctype html>
 <html lang="ur" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#171326">
-<meta name="description" content="سائمہ لائیو — ویڈیو AI دوست">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171326"><meta name="description" content="سائمہ لائیو — آپ کی اردو AI دوست">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
 <title>سائمہ لائیو ❤️</title>
 <style>
 :root{color-scheme:dark;--bg:#100d1c;--panel:#211b32;--pink:#f2a4d5;--muted:#c8bbd1}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#30203d,var(--bg) 58%);color:#fff;font-family:Arial,sans-serif}
-header{max-width:760px;margin:auto;padding:16px;display:flex;justify-content:space-between;align-items:center}.brand{font-size:23px;font-weight:bold;color:var(--pink)}
-button{border:0;border-radius:16px;padding:14px 18px;background:#e99bce;color:#241326;font-weight:bold;font-size:16px;cursor:pointer}.secondary{background:#392a48;color:#fff;border:1px solid #60496d}
-main{max-width:760px;margin:auto;padding:4px 14px 28px}.intro{text-align:center;padding:5px 0 15px}.avatar{width:86px;height:86px;border-radius:50%;margin:auto;background:linear-gradient(145deg,#f6b5dc,#7b4b91);display:grid;place-items:center;font-size:48px;box-shadow:0 0 35px #e99bce55}h1{font-size:24px;color:#ffe2f3;margin:12px 0 5px}.intro p{color:var(--muted);line-height:1.7;margin:4px}
-.screen{position:relative;background:#090710;border:2px solid #594566;border-radius:24px;overflow:hidden;aspect-ratio:3/4;max-height:64vh;margin:10px auto;display:grid;place-items:center}
-video{width:100%;height:100%;object-fit:cover;display:none;transform:scaleX(-1)}
-.placeholder{text-align:center;padding:28px;color:#c8bbd1}.placeholder .cam{font-size:64px;margin-bottom:10px}
-.overlay{position:absolute;bottom:12px;left:12px;right:12px;padding:12px 14px;border-radius:16px;background:#100d1cdd;color:#fff;line-height:1.7;display:none;max-height:36%;overflow:auto}
-.controls{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px 0}.controls button{min-width:145px}.status{text-align:center;min-height:28px;color:var(--pink);padding:7px}
-.note{font-size:12px;color:#a99db3;text-align:center;line-height:1.7;margin:12px auto;max-width:520px}
-dialog{width:min(92%,440px);border:1px solid #594566;border-radius:20px;background:#211b32;color:#fff;padding:20px}dialog::backdrop{background:#000b}dialog input{width:100%;padding:13px;margin:10px 0;background:#100d1c;color:white;border:1px solid #594566;border-radius:12px}
-footer{text-align:center;color:#978ca4;font-size:12px;padding:12px}
-</style>
-</head>
+header{max-width:760px;margin:auto;padding:14px;display:flex;justify-content:space-between;align-items:center}.brand{font-size:23px;font-weight:bold;color:var(--pink)}
+button{border:0;border-radius:15px;padding:13px 16px;background:#e99bce;color:#241326;font-weight:bold;font-size:15px;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#392a48;color:#fff;border:1px solid #60496d}
+main{max-width:760px;margin:auto;padding:4px 13px 26px}.intro{text-align:center;padding:5px 0 12px}.avatar{width:76px;height:76px;border-radius:50%;margin:auto;background:linear-gradient(145deg,#f6b5dc,#7b4b91);display:grid;place-items:center;font-size:42px;box-shadow:0 0 30px #e99bce55}h1{font-size:23px;color:#ffe2f3;margin:10px 0 5px}.intro p{color:var(--muted);line-height:1.6;margin:4px}
+.screen{position:relative;background:#090710;border:2px solid #594566;border-radius:22px;overflow:hidden;aspect-ratio:3/4;max-height:48vh;margin:10px auto;display:grid;place-items:center}
+video{width:100%;height:100%;object-fit:cover;display:none;transform:scaleX(-1)}.placeholder{text-align:center;padding:25px;color:#c8bbd1}.cam{font-size:58px;margin-bottom:8px}
+.controls{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:12px 0}.controls button{min-width:130px}.status{text-align:center;min-height:28px;color:var(--pink);padding:7px}
+.chat{background:#211b32;border:1px solid #594566;border-radius:18px;padding:12px;margin-top:12px}.messages{height:190px;overflow:auto;display:flex;flex-direction:column;gap:9px;padding:3px}.bubble{padding:10px 12px;border-radius:14px;line-height:1.65;max-width:92%;white-space:pre-wrap;overflow-wrap:anywhere}.saima{background:#392a48;align-self:flex-start}.user{background:#75476c;align-self:flex-end}.compose{display:flex;gap:7px;margin-top:10px}.compose input{min-width:0;flex:1;padding:12px;border-radius:12px;border:1px solid #60496d;background:#100d1c;color:white;font-size:16px}.compose button{min-width:52px;padding:10px}
+.note{font-size:12px;color:#a99db3;text-align:center;line-height:1.65;margin:12px auto;max-width:540px}dialog{width:min(92%,440px);border:1px solid #594566;border-radius:20px;background:#211b32;color:#fff;padding:20px}dialog input{width:100%;padding:13px;margin:10px 0;background:#100d1c;color:white;border:1px solid #594566;border-radius:12px}footer{text-align:center;color:#978ca4;font-size:12px;padding:12px}
+</style></head>
 <body>
-<header><div class="brand">سائمہ لائیو ❤️</div><button class="secondary" id="settingsBtn" aria-label="ترتیبات">⚙️ API</button></header>
+<header><div class="brand">سائمہ لائیو ❤️</div><button class="secondary" id="settingsBtn">⚙️ API</button></header>
 <main>
-<section class="intro"><div class="avatar">👩🏻‍💻</div><h1>السلام علیکم! میں سائمہ ہوں</h1><p>ویڈیو موڈ — کیمرہ آن کریں، پھر سائمہ کو اپنا چہرہ یا منظر دکھائیں۔</p></section>
-<section class="screen">
-<video id="camera" autoplay playsinline muted></video>
-<div class="placeholder" id="placeholder"><div class="cam">📹</div><strong>سائمہ ویڈیو موڈ</strong><p>شروع کرنے کے لیے نیچے کیمرہ آن کریں۔</p></div>
-<div class="overlay" id="answer" aria-live="polite"></div>
-</section>
+<section class="intro"><div class="avatar">👩🏻‍💻</div><h1>السلام علیکم! میں سائمہ ہوں</h1><p>آپ مجھ سے لکھ کر یا مائیکروفون سے بات کر سکتے ہیں۔ کیمرہ آن کر کے منظر بھی دکھائیں۔</p></section>
+<section class="screen"><video id="camera" autoplay playsinline muted></video><div class="placeholder" id="placeholder"><div class="cam">📹</div><strong>سائمہ ویڈیو موڈ</strong><p>کیمرہ آن کرنے کے لیے نیچے بٹن دبائیں۔</p></div></section>
+<div class="controls"><button id="startBtn">📷 کیمرہ آن</button><button id="lookBtn" class="secondary" disabled>👀 سائمہ کو دکھائیں</button><button id="stopBtn" class="secondary" disabled>کیمرہ بند</button></div>
+<div class="chat"><div class="messages" id="messages" aria-live="polite"><div class="bubble saima">وعلیکم السلام! میں سائمہ ہوں۔ آپ کیا بات کرنا چاہتے ہیں؟ ❤️</div></div>
+<div class="compose"><input id="messageInput" placeholder="یہاں اپنا پیغام لکھیں…" enterkeyhint="send"><button id="sendBtn" aria-label="پیغام بھیجیں">➤</button></div>
+<div class="controls"><button id="micBtn" class="secondary">🎙️ بول کر بات کریں</button><button id="voiceBtn" class="secondary">🔊 آواز بند</button></div></div>
 <div class="status" id="status">سائمہ آپ کی منتظر ہے ❤️</div>
-<div class="controls">
-<button id="startBtn">📷 کیمرہ آن کریں</button>
-<button id="lookBtn" class="secondary" disabled>✨ سائمہ کو دکھائیں</button>
-<button id="stopBtn" class="secondary" disabled>کیمرہ بند کریں</button>
-</div>
-<div class="note">یہ ورژن کیمرے سے ایک تصویر لے کر AI کو بھیجتا ہے؛ مسلسل لائیو ویڈیو کال یا آواز شامل نہیں۔ تصویر بھیجنے سے پہلے آپ خود بٹن دبائیں۔ آپ کی کیمرہ تصویر اسی درخواست میں Google Gemini کو بھیجی جائے گی۔</div>
+<div class="note">کیمرہ فریم صرف آپ کے بٹن دبانے پر Gemini کو بھیجا جاتا ہے۔ مائیکروفون کی سہولت اس براؤزر میں دستیاب Speech Recognition پر منحصر ہے۔ یہ ورژن باری باری گفتگو کرتا ہے، مسلسل لائیو ویڈیو کال نہیں۔ API Key اسی براؤزر کے مقامی اسٹوریج میں رہتی ہے؛ اسے کسی کے ساتھ شیئر نہ کریں۔</div>
 <div class="controls"><button id="installBtn" class="secondary" hidden>📲 ہوم اسکرین پر لگائیں</button></div>
-</main>
-<footer>Saima Live · Video mode</footer>
-<dialog id="settings">
-<h2>Gemini API Key</h2>
-<p>اپنی API Key صرف اپنے فون پر درج کریں۔ یہ GitHub فائل میں محفوظ نہیں ہوگی بلکہ اسی براؤزر کے مقامی اسٹوریج میں رہے گی۔</p>
-<input id="apiKey" type="password" autocomplete="off" placeholder="Gemini API Key پیسٹ کریں">
-<div class="controls"><button id="saveKey">محفوظ کریں</button><button id="closeSettings" class="secondary">بند کریں</button></div>
-</dialog>
+</main><footer>Saima Live · Urdu AI companion</footer>
+<dialog id="settings"><h2>Gemini API Key</h2><p>اپنی API Key صرف اپنے فون میں درج کریں۔ یہ GitHub فائل میں محفوظ نہیں ہوگی۔</p><input id="apiKey" type="password" autocomplete="off" placeholder="Gemini API Key پیسٹ کریں"><div class="controls"><button id="saveKey">محفوظ کریں</button><button id="closeSettings" class="secondary">بند کریں</button></div></dialog>
 <script>
-const $=id=>document.getElementById(id);let stream=null,busy=false;
-const dialog=$('settings');
-$('settingsBtn').onclick=()=>{$('apiKey').value=localStorage.getItem('saima_gemini_key')||'';dialog.showModal();};
+const $=id=>document.getElementById(id);let stream=null,busy=false,recognition=null,voiceOn=true,lastFrame=null;
+const dialog=$('settings'),history=[];
+function status(t){$('status').textContent=t}
+function bubble(text,who){const el=document.createElement('div');el.className='bubble '+who;el.textContent=text;$('messages').appendChild(el);$('messages').scrollTop=$('messages').scrollHeight}
+function key(){return localStorage.getItem('saima_gemini_key')||''}
+$('settingsBtn').onclick=()=>{$('apiKey').value=key();dialog.showModal()};
 $('closeSettings').onclick=()=>dialog.close();
-$('saveKey').onclick=()=>{const key=$('apiKey').value.trim();if(key)localStorage.setItem('saima_gemini_key',key);else localStorage.removeItem('saima_gemini_key');dialog.close();$('status').textContent=key?'API Key اس فون میں محفوظ ہوگئی۔':'API Key ہٹا دی گئی۔';};
-$('startBtn').onclick=async()=>{try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('کیمرہ کے لیے HTTPS ویب سائٹ کھولیں۔');stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:800}},audio:false});$('camera').srcObject=stream;$('camera').style.display='block';$('placeholder').style.display='none';$('lookBtn').disabled=false;$('stopBtn').disabled=false;$('startBtn').disabled=true;$('status').textContent='کیمرہ چل رہا ہے۔ اب سائمہ کو دکھائیں۔';}catch(e){$('status').textContent='کیمرہ نہیں کھل سکا: '+e.message;}};
-$('stopBtn').onclick=()=>{if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('camera').srcObject=null;$('camera').style.display='none';$('placeholder').style.display='block';$('lookBtn').disabled=true;$('stopBtn').disabled=true;$('startBtn').disabled=false;$('status').textContent='کیمرہ بند ہے۔';};
-$('lookBtn').onclick=async()=>{if(busy||!stream)return;const key=localStorage.getItem('saima_gemini_key');if(!key){$('status').textContent='پہلے ⚙️ API میں اپنی Gemini Key محفوظ کریں۔';dialog.showModal();return;}busy=true;$('lookBtn').disabled=true;$('status').textContent='سائمہ ویڈیو فریم دیکھ رہی ہے…';try{const v=$('camera'),c=document.createElement('canvas');c.width=Math.min(v.videoWidth||640,640);c.height=Math.round(c.width*(v.videoHeight||800)/(v.videoWidth||640));c.getContext('2d').drawImage(v,0,0,c.width,c.height);const data=c.toDataURL('image/jpeg',0.72).split(',')[1];const response=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({systemInstruction:{parts:[{text:'آپ سائمہ ہیں، ایک مہربان اردو AI دوست۔ صارف کی بھیجی ہوئی کیمرہ تصویر دیکھ کر صرف نظر آنے والی چیزوں کے بارے میں مختصر، شائستہ اردو میں جواب دیں۔ تصویر سے شناخت یا حساس خصوصیات کا اندازہ نہ لگائیں۔ اگر صارف کا مقصد واضح نہ ہو تو کہیں کہ میں تصویر دیکھ رہی ہوں، بتائیں آپ کیا دکھانا چاہتے ہیں۔'}]},contents:[{role:'user',parts:[{text:'اس ویڈیو فریم کو دیکھیں اور مجھے مختصر جواب دیں۔'},{inlineData:{mimeType:'image/jpeg',data}}]}],generationConfig:{maxOutputTokens:350}})});const result=await response.json();if(!response.ok)throw new Error(result.error?.message||'Gemini API سے جواب نہیں ملا۔');const answer=result.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('').trim();if(!answer)throw new Error('جواب موصول نہیں ہوا۔');$('answer').textContent=answer;$('answer').style.display='block';$('status').textContent='سائمہ نے ویڈیو فریم دیکھ لیا ❤️';}catch(e){$('status').textContent='مسئلہ: '+e.message;}finally{busy=false;$('lookBtn').disabled=false;}};
+$('saveKey').onclick=()=>{const k=$('apiKey').value.trim();if(k)localStorage.setItem('saima_gemini_key',k);else localStorage.removeItem('saima_gemini_key');dialog.close();status(k?'API Key محفوظ ہوگئی۔':'API Key ہٹا دی گئی۔')};
+$('startBtn').onclick=async()=>{try{if(!navigator.mediaDevices?.getUserMedia)throw Error('کیمرے کے لیے HTTPS ویب سائٹ استعمال کریں۔');stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:800}},audio:false});$('camera').srcObject=stream;$('camera').style.display='block';$('placeholder').style.display='none';$('lookBtn').disabled=false;$('stopBtn').disabled=false;$('startBtn').disabled=true;status('کیمرہ چل رہا ہے۔ منظر دکھانے کے لیے “سائمہ کو دکھائیں” دبائیں۔')}catch(e){status('کیمرہ نہیں کھل سکا: '+e.message)}};
+$('stopBtn').onclick=()=>{if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('camera').srcObject=null;$('camera').style.display='none';$('placeholder').style.display='block';$('lookBtn').disabled=true;$('stopBtn').disabled=true;$('startBtn').disabled=false;lastFrame=null;status('کیمرہ بند ہے۔')};
+async function askSaima(text,withFrame=false){
+ if(busy)return;const api=key();if(!api){status('پہلے ⚙️ API میں Gemini Key محفوظ کریں۔');dialog.showModal();return}
+ busy=true;$('sendBtn').disabled=true;$('micBtn').disabled=true;status('سائمہ جواب تیار کر رہی ہے…');
+ try{
+  const parts=[{text:text||'اس تصویر کو دیکھ کر اردو میں بتائیں کہ کیا نظر آ رہا ہے۔'}];
+  if(withFrame&&stream){const v=$('camera'),canvas=document.createElement('canvas');canvas.width=Math.min(v.videoWidth||640,640);canvas.height=Math.round(canvas.width*(v.videoHeight||800)/(v.videoWidth||640));canvas.getContext('2d').drawImage(v,0,0,canvas.width,canvas.height);const b64=canvas.toDataURL('image/jpeg',.72).split(',')[1];parts.push({inlineData:{mimeType:'image/jpeg',data:b64}})}
+  const contents=history.slice(-10).map(m=>({role:m.role,parts:[{text:m.text}]}));contents.push({role:'user',parts});
+  const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':api},body:JSON.stringify({systemInstruction:{parts:[{text:'آپ سائمہ ہیں، ایک مہربان اور دوستانہ اردو AI ساتھی۔ ہمیشہ آسان، فطری اردو میں جواب دیں۔ صارف کی بات غور سے سنیں، مختصر مگر مددگار جواب دیں۔ تصویر میں صرف نظر آنے والی چیزیں بیان کریں؛ کسی شخص کی شناخت یا حساس خصوصیات کا اندازہ نہ لگائیں۔'}]},contents,generationConfig:{temperature:.7,maxOutputTokens:500}})});
+  const data=await res.json();if(!res.ok)throw Error(data.error?.message||'Gemini API سے جواب نہیں ملا۔');
+  const reply=data.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('').trim();if(!reply)throw Error('خالی جواب موصول ہوا۔');
+  if(text)history.push({role:'user',text});history.push({role:'model',text:reply});bubble(reply,'saima');if(voiceOn)speak(reply);status('سائمہ نے جواب دے دیا ❤️');
+ }catch(e){status('مسئلہ: '+e.message)}finally{busy=false;$('sendBtn').disabled=false;$('micBtn').disabled=false}
+}
+function speak(text){if(!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ur-PK';u.rate=.94;u.pitch=1.05;speechSynthesis.speak(u)}
+$('sendBtn').onclick=()=>{const t=$('messageInput').value.trim();if(!t)return;bubble(t,'user');$('messageInput').value='';askSaima(t)};
+$('messageInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('sendBtn').click()});
+$('lookBtn').onclick=()=>{if(!stream){status('پہلے کیمرہ آن کریں۔');return}bubble('سائمہ، اس وقت کیمرے میں کیا نظر آ رہا ہے؟','user');askSaima('میرے کیمرے کے اس فریم کو دیکھیں اور اردو میں بتائیں کہ کیا نظر آ رہا ہے۔',true)};
+$('micBtn').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){status('اس براؤزر میں آواز سے لکھنے کی سہولت دستیاب نہیں۔ Chrome میں دوبارہ کوشش کریں۔');return}if(recognition){recognition.stop();recognition=null}
+ recognition=new SR();recognition.lang='ur-PK';recognition.interimResults=false;recognition.maxAlternatives=1;recognition.onstart=()=>status('سائمہ سن رہی ہے… ابھی بولیں');recognition.onerror=e=>status('مائیکروفون مسئلہ: '+e.error);recognition.onresult=e=>{const t=e.results[0][0].transcript.trim();if(t){bubble(t,'user');askSaima(t)}};recognition.onend=()=>{recognition=null};try{recognition.start()}catch(e){status('مائیکروفون شروع نہیں ہوا: '+e.message)}};
+$('voiceBtn').onclick=()=>{voiceOn=!voiceOn;$('voiceBtn').textContent=voiceOn?'🔊 آواز بند':'🔇 آواز چلائیں';if(!voiceOn&&'speechSynthesis'in window)speechSynthesis.cancel()};
+$('lookBtn').disabled=true;$('stopBtn').disabled=true;
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-let deferred=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('installBtn').hidden=false;});$('installBtn').onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$('installBtn').hidden=true;};
-</script>
-</body></html>
+let deferred=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('installBtn').hidden=false});$('installBtn').onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$('installBtn').hidden=true};
+</script></body></html>
