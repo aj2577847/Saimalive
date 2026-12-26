@@ -1,85 +1,70 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ur" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Saima Live</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171326">
+<meta name="description" content="سائمہ لائیو — آپ کی اردو AI دوست">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>سائمہ لائیو ❤️</title>
 <style>
-*{box-sizing:border-box}
-body{
-margin:0;background:#10101c;color:white;
-font-family:Arial,sans-serif;text-align:center;
-}
-header{padding:22px;font-size:28px;color:#f3a8df}
-main{padding:18px}
-#screen{
-width:100%;max-width:420px;height:480px;
-margin:auto;background:#242438;border-radius:25px;
-display:flex;align-items:center;justify-content:center;
-overflow:hidden;position:relative;
-}
-#avatar{font-size:100px}
-video{
-width:100%;height:100%;object-fit:cover;
-display:none;
-}
-#remote{position:absolute;inset:0}
-#local{
-position:absolute;width:105px;height:140px;
-bottom:12px;left:12px;border:2px solid white;
-border-radius:12px;display:none;
-}
-p{color:#ddd;line-height:1.8}
-button{
-border:0;border-radius:30px;padding:15px 24px;
-margin:8px;font-size:17px;font-weight:bold;
-background:#e88bc8;color:#17101a;
-}
-#status{color:#f5b5df;margin:18px}
+:root{color-scheme:dark;--bg:#100d1c;--panel:#211b32;--pink:#f2a4d5;--muted:#bdb3ca}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#30203d,var(--bg) 55%);color:#fff;font-family:Arial,sans-serif;min-height:100vh}
+header{padding:18px 16px;display:flex;align-items:center;justify-content:space-between;max-width:760px;margin:auto}
+.brand{font-size:23px;font-weight:bold;color:var(--pink)}.gear{background:#352842;color:#fff;border:1px solid #594566;border-radius:14px;padding:10px 13px;font-size:18px}
+main{max-width:760px;margin:auto;padding:0 14px 24px}.hero{text-align:center;padding:10px 0 16px}.face{font-size:66px;filter:drop-shadow(0 4px 14px #f2a4d555)}h1{font-size:23px;margin:8px 0;color:#ffe2f3}.hero p{margin:6px;color:var(--muted);line-height:1.7}
+.chat{background:#1b1629;border:1px solid #40314e;border-radius:22px;min-height:48vh;padding:14px;display:flex;flex-direction:column;gap:12px}
+#messages{display:flex;flex-direction:column;gap:12px;overflow:auto;max-height:52vh;padding:2px}
+.msg{max-width:88%;padding:12px 14px;border-radius:17px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+.bot{align-self:flex-start;background:#342640;border-bottom-right-radius:5px}.user{align-self:flex-end;background:#9d5588;color:white;border-bottom-left-radius:5px}
+.small{font-size:12px;color:var(--muted);text-align:center}
+.entry{display:flex;gap:8px;align-items:center;margin-top:auto}.entry input{min-width:0;flex:1;background:#100d1c;border:1px solid #594566;border-radius:16px;padding:14px;color:#fff;font-size:16px}
+button{cursor:pointer;border:0;border-radius:15px;padding:13px 15px;background:#e99bce;color:#241326;font-weight:bold;font-size:15px}.secondary{background:#392a48;color:#fff;border:1px solid #60496d}.send{min-width:62px}
+.actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}.status{text-align:center;color:var(--pink);min-height:24px;padding:8px}
+footer{text-align:center;color:#978ca4;font-size:12px;padding:12px}
+dialog{width:min(92%,440px);border:1px solid #594566;border-radius:20px;background:#211b32;color:#fff;padding:20px}dialog::backdrop{background:#000b}dialog input{width:100%;padding:13px;margin:10px 0;background:#100d1c;color:white;border:1px solid #594566;border-radius:12px}dialog p{line-height:1.7;color:#c9bed1;font-size:14px}
+@media(min-height:850px){.chat{min-height:54vh}}
 </style>
 </head>
 <body>
-<header>سائمہ لائیو ❤️</header>
+<header><div class="brand">سائمہ لائیو ❤️</div><button class="gear secondary" id="settingsBtn" aria-label="ترتیبات">⚙️</button></header>
 <main>
-<div id="screen">
-<div id="avatar">👩🏻</div>
-<video id="remote" autoplay playsinline></video>
-<video id="local" autoplay muted playsinline></video>
-</div>
-<p>السلام علیکم! میں سائمہ ہوں۔<br>
-آپ سے بات کرنے کے لیے تیار ہوں۔</p>
-<button onclick="startCamera()">کیمرہ شروع کریں</button>
-<button onclick="stopCamera()">کیمرہ بند کریں</button>
-<div id="status">سائمہ آپ کی منتظر ہے ❤️</div>
+<section class="hero"><div class="face">👩🏻‍💻</div><h1>السلام علیکم! میں سائمہ ہوں</h1><p>آپ کی AI دوست۔ اپنا سوال لکھیں یا مائیک سے بولیں۔</p></section>
+<section class="chat" aria-label="چیٹ">
+<div id="messages" aria-live="polite"><div class="msg bot">وعلیکم السلام! ❤️ میں سائمہ ہوں۔ آپ سے بات کرکے خوشی ہوگی۔ پہلے ترتیبات میں اپنی Gemini API Key محفوظ کریں، پھر ہم بات شروع کریں گے۔</div></div>
+<div class="small" id="hint">آپ کی گفتگو اسی فون کے اس صفحے میں رہے گی۔</div>
+<div class="entry"><input id="prompt" type="text" placeholder="اپنا پیغام لکھیں..." autocomplete="off"><button class="send" id="sendBtn">بھیجیں</button></div>
+<div class="actions"><button class="secondary" id="micBtn">🎙️ بول کر بتائیں</button><button class="secondary" id="speakBtn">🔊 آواز بند/چالو</button></div>
+</section>
+<div class="status" id="status">سائمہ آپ کی منتظر ہے ❤️</div>
+<div class="actions"><button class="secondary" id="installBtn" hidden>📲 ہوم اسکرین پر لگائیں</button></div>
 </main>
+<footer>Saima Live · Gemini AI</footer>
+<dialog id="settings">
+<h2>سائمہ کی ترتیبات</h2>
+<p>اپنی Gemini API Key یہاں اپنے فون پر درج کریں۔ یہ اس ویب سائٹ کے کوڈ یا GitHub میں محفوظ نہیں ہوگی؛ صرف اسی براؤزر کے مقامی اسٹوریج میں رہے گی۔ مشترکہ یا غیر محفوظ فون پر اسے محفوظ نہ کریں۔</p>
+<label for="apiKey">Gemini API Key</label><input id="apiKey" type="password" autocomplete="off" placeholder="اپنی API Key یہاں پیسٹ کریں">
+<div class="actions"><button id="saveKey">محفوظ کریں</button><button class="secondary" id="closeSettings">بند کریں</button></div>
+</dialog>
 <script>
-let stream=null;
-async function startCamera(){
-try{
-stream=await navigator.mediaDevices.getUserMedia({
-video:true,audio:true
-});
-const v=document.getElementById('local');
-v.srcObject=stream;
-v.style.display='block';
-document.getElementById('avatar').style.display='none';
-document.getElementById('status').textContent=
-'کیمرہ اور مائیک چل رہے ہیں۔';
-}catch(e){
-document.getElementById('status').textContent=
-'کیمرے اور مائیک کی اجازت دیں۔';
-}
-}
-function stopCamera(){
-if(stream){
-stream.getTracks().forEach(t=>t.stop());
-stream=null;
-}
-document.getElementById('local').style.display='none';
-document.getElementById('avatar').style.display='block';
-document.getElementById('status').textContent='کیمرہ بند ہے۔';
-}
+const $=id=>document.getElementById(id);
+const dialog=$('settings');
+$('settingsBtn').addEventListener('click',()=>{ $('apiKey').value=localStorage.getItem('saima_gemini_key')||'';dialog.showModal(); });
+$('closeSettings').addEventListener('click',()=>dialog.close());
+$('saveKey').addEventListener('click',()=>{const k=$('apiKey').value.trim();if(!k){localStorage.removeItem('saima_gemini_key');$('status').textContent='محفوظ Key ہٹا دی گئی۔';}else{localStorage.setItem('saima_gemini_key',k);$('status').textContent='API Key اسی فون میں محفوظ ہوگئی۔ اب بات کریں!';}dialog.close();});
+function addMessage(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;$('messages').appendChild(d);$('messages').scrollTop=$('messages').scrollHeight;return d;}
+async function sendMessage(){const input=$('prompt');const text=input.value.trim();if(!text)return;const key=localStorage.getItem('saima_gemini_key');if(!key){$('status').textContent='پہلے ⚙️ ترتیبات میں Gemini API Key محفوظ کریں۔';dialog.showModal();return;}input.value='';addMessage(text,'user');const wait=addMessage('سائمہ جواب سوچ رہی ہے…','bot');$('sendBtn').disabled=true;
+try{const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({system_instruction:{parts:[{text:'آپ سائمہ ہیں، ایک مہربان، دوستانہ اردو بولنے والی AI دوست۔ ہمیشہ نرم، واضح اور مختصر اردو میں جواب دیں۔ اگر صارف دوسری زبان میں لکھے تو اسی زبان میں جواب دے سکتی ہیں۔ خود کو مؤنث انداز میں بیان کریں۔'}]},contents:[{role:'user',parts:[{text}]}],generationConfig:{temperature:0.8,maxOutputTokens:900}})});
+const data=await res.json();if(!res.ok)throw new Error(data.error?.message||'API سے جواب نہیں ملا۔');const answer=data.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('').trim();if(!answer)throw new Error('جواب خالی آیا، دوبارہ کوشش کریں۔');wait.textContent=answer;$('status').textContent='سائمہ حاضر ہے ❤️';if(window.saimaSpeak){} }
+catch(e){wait.textContent='معذرت، جواب نہیں آ سکا: '+e.message;$('status').textContent='API Key یا انٹرنیٹ چیک کریں۔';}
+finally{$('sendBtn').disabled=false;input.focus();}}
+$('sendBtn').addEventListener('click',sendMessage);$('prompt').addEventListener('keydown',e=>{if(e.key==='Enter')sendMessage();});
+let recognition=null;const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+$('micBtn').addEventListener('click',()=>{if(!SpeechRecognition){$('status').textContent='اس براؤزر میں آواز سے لکھنے کی سہولت دستیاب نہیں۔';return;}if(recognition){recognition.stop();recognition=null;return;}recognition=new SpeechRecognition();recognition.lang='ur-PK';recognition.interimResults=false;recognition.onresult=e=>{$('prompt').value=e.results[0][0].transcript;};recognition.onerror=()=>{$('status').textContent='مائیک کی اجازت دیں یا دوبارہ کوشش کریں۔';};recognition.onend=()=>{recognition=null;};recognition.start();$('status').textContent='سائمہ سن رہی ہے…';});
+let speechOn=true;$('speakBtn').addEventListener('click',()=>{speechOn=!speechOn;$('status').textContent=speechOn?'آواز کی سہولت چالو ہے۔':'آواز کی سہولت بند ہے۔';});
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+let deferredPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('installBtn').hidden=false;});
+$('installBtn').addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('installBtn').hidden=true;});
 </script>
-</body>
-</html>
+</body></html>
