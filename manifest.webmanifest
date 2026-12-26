@@ -1,0 +1,18 @@
+{
+  "name": "Saima Live",
+  "short_name": "Saima",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#100d1c",
+  "theme_color": "#171326",
+  "description": "آپ کی اردو AI دوست سائمہ",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
